@@ -1,0 +1,124 @@
+@import "tailwindcss";
+@variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --color-primary: #2E7D32;
+  --color-primary-dark: #1B5E20;
+  --color-accent: #FFB300;
+  --color-accent-dark: #FF8F00;
+  --color-danger: #D32F2F;
+  --color-success: #388E3C;
+  --color-neutral: #757575;
+  --color-neutral-dark: #424242;
+  --color-bg: #FAFAFA;
+  --color-bg-dark: #121212;
+  --color-text: #212121;
+  --color-text-muted: #757575;
+  --color-text-light: #9E9E9E;
+  --color-surface: #FFFFFF;
+  --color-border: #E0E0E0;
+
+  --font-heading: var(--font-heading);
+  --font-body: var(--font-body);
+  --font-mono: var(--font-mono);
+
+  --radius-default: 0.75rem;
+  --radius-large: 1.5rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body), Inter, system-ui, sans-serif;
+  background: #FAFAFA;
+  color: #212121;
+}
+
+html.dark body {
+  background: #121212;
+  color: #E5E7EB;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading), Manrope, system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.font-mono, code, pre {
+  font-family: var(--font-mono), "IBM Plex Mono", monospace;
+}
+
+/* Noise texture overlay for premium feel */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 128px 128px;
+}
+
+/* Smooth button interactions */
+.btn-primary {
+  transition: transform 0.18s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    box-shadow 0.18s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.btn-primary:hover {
+  transform: scale(1.04);
+  box-shadow: 0 8px 32px rgba(46, 125, 50, 0.35);
+}
+
+/* Card hover lift */
+.card-lift {
+  transition: transform 0.2s ease-out, box-shadow 0.2s ease-out, border-color 0.2s ease-out;
+}
+
+.card-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.1);
+}
+
+/* Dark mode overrides for CRM */
+html.dark .crm-bg { background-color: #0D1117; }
+html.dark .crm-card { background-color: #161B22; border-color: #30363D; }
+html.dark .crm-border { border-color: #30363D; }
+html.dark .crm-text { color: #E6EDF3; }
+html.dark .crm-text-muted { color: #8B949E; }
+
+/* Minimal mode-aware scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D1D5DB;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #9CA3AF;
+}
+
+html.dark ::-webkit-scrollbar-thumb {
+  background: #374151;
+}
+
+html.dark ::-webkit-scrollbar-thumb:hover {
+  background: #4B5563;
+}
